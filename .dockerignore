@@ -1,0 +1,43 @@
+.git/
+.gitignore
+.vs/
+.vscode/
+.idea/
+
+**/bin/
+**/obj/
+*.user
+*.suo
+*.pdb
+*.cache
+
+# Local secrets and development configuration
+.env
+.env.*
+**/appsettings.Development.json
+
+# Flutter build & tooling caches
+build/
+.dart_tool/
+frontend/checkbook/build/
+frontend/checkbook/.dart_tool/
+frontend/checkbook/.idea/
+
+# Local backups, uploads, logs, and test artifacts
+src/CheckBook.API/Backups/
+src/CheckBook.API/Uploads/
+*.dump
+*.zip
+*.bak
+*.log
+**/TestResults/
+*.trx
+*.coverlet.xml
+
+# Temporary and archive directories
+_archive/
+.agents/
+tests/
+*.txt
+__pycache__/
+*.pyc

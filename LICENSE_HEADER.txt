@@ -1,0 +1,7 @@
+GNU AFFERO GENERAL PUBLIC LICENSE (AGPLv3) — LICENSE REMINDER
+
+Reminder before pushing to GitHub:
+1. Ensure the root `LICENSE` file matches GitHub's official GNU Affero General Public License v3.0 (`agpl-3.0`) template (a copy of GNU AGPLv3 is included at `LICENSE` — verify or re-attach via GitHub's "Add LICENSE" template if desired).
+2. All source files in this repository are distributed under GNU AGPLv3 unless explicitly noted otherwise.
+
+SPDX-License-Identifier: AGPL-3.0-or-later

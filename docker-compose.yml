@@ -1,0 +1,73 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: checkbook-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-checkbook_db}
+      POSTGRES_USER: ${POSTGRES_USER:-checkbook_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD environment variable is required}
+    volumes:
+      - checkbook_pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-checkbook_user} -d ${POSTGRES_DB:-checkbook_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  checkbook-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: checkbook-api
+    env_file:
+      - .env
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Production}
+      PORT: ${PORT:-8080}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-checkbook_db}
+      POSTGRES_USER: ${POSTGRES_USER:-checkbook_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD environment variable is required}
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-checkbook_db};Username=${POSTGRES_USER:-checkbook_user};Password=${POSTGRES_PASSWORD:?POSTGRES_PASSWORD environment variable is required}
+      RUN_MIGRATIONS_ON_STARTUP: ${RUN_MIGRATIONS_ON_STARTUP:-true}
+      BOOTSTRAP_ADMIN_ENABLED: ${BOOTSTRAP_ADMIN_ENABLED:-true}
+      BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-superadmin}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      SEED_DEMO_COMPANY: ${SEED_DEMO_COMPANY:-true}
+      Jwt__Issuer: ${JWT_ISSUER:-CheckBookAPI}
+      Jwt__Audience: ${JWT_AUDIENCE:-CheckBookApp}
+      Jwt__AccessTokenExpiryHours: ${JWT_ACCESS_TOKEN_EXPIRY_HOURS:-12}
+      Jwt__Key: ${JWT_KEY:?JWT_KEY environment variable is required}
+      DATA_PROTECTION_KEY: ${DATA_PROTECTION_KEY:?DATA_PROTECTION_KEY environment variable is required (min 24 chars)}
+      AI_PROVIDER: ${AI_PROVIDER:-None}
+      Ai__AllowExternalProvider: ${AI_ALLOW_EXTERNAL_PROVIDER:-false}
+      Ai__GeminiApiKey: ${GEMINI_API_KEY:-}
+      Ai__GeminiModel: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      Ai__OllamaModel: ${OLLAMA_MODEL:-llama3.2:1b}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${PORT:-8080}:8080"
+    volumes:
+      - checkbook_backups:/app/Backups
+      - checkbook_uploads:/app/Uploads
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:${PORT:-8080}/health/live || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 25s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  checkbook_pgdata:
+  checkbook_backups:
+  checkbook_uploads:

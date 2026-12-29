@@ -1,0 +1,29 @@
+name: Daily Encrypted Google Drive Backup
+
+on:
+  schedule:
+    - cron: '30 20 * * *' # 02:00 AM IST daily (20:30 UTC)
+  workflow_dispatch:
+
+jobs:
+  trigger-cloud-backup:
+    name: Trigger Encrypted Cloud Backup
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call CheckBook ERP scheduled cloud backup endpoint
+        env:
+          RENDER_APP_URL: ${{ secrets.RENDER_APP_URL }}
+          CHECKBOOK_BACKUP_CRON_SECRET: ${{ secrets.CHECKBOOK_BACKUP_CRON_SECRET }}
+        run: |
+          if [ -z "$RENDER_APP_URL" ] || [ -z "$CHECKBOOK_BACKUP_CRON_SECRET" ]; then
+            echo "Skipping daily cloud backup: RENDER_APP_URL or CHECKBOOK_BACKUP_CRON_SECRET secret is not configured yet."
+            exit 0
+          fi
+
+          BASE_URL="${RENDER_APP_URL%/}"
+          echo "Triggering encrypted cloud backup on ${BASE_URL}/api/backup/cloud/scheduled-run..."
+          curl -sS --fail-with-body --retry 3 --retry-delay 20 --max-time 180 \
+            -X POST \
+            -H "X-Backup-Cron-Secret: ${CHECKBOOK_BACKUP_CRON_SECRET}" \
+            -H "Content-Type: application/json" \
+            "${BASE_URL}/api/backup/cloud/scheduled-run"

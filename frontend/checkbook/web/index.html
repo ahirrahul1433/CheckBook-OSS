@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="CheckBook ERP - Multi-Tenant Accounting, Inventory & GST Billing OS">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="CheckBook">
+  <meta name="application-name" content="CheckBook">
+  <meta name="theme-color" content="#2857EC">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="CheckBook — AI Accounting OS">
+  <meta property="og:description" content="Unified Accounting, Inventory, GST & Business ERP.">
+  <meta property="og:image" content="og-banner-1200x630.png">
+  <meta property="og:type" content="website">
+
+  <title>CheckBook — AI Accounting OS</title>
+  <link rel="manifest" href="manifest.json">
+  <script>
+    (function () {
+      window.addEventListener(
+        'keydown',
+        function (e) {
+          var key = (e.key || '').toLowerCase();
+          var code = (e.code || '').toLowerCase();
+          var ctrl = e.ctrlKey || e.metaKey;
+          var alt = e.altKey;
+          var shift = e.shiftKey;
+
+          // Allow DevTools (F12, Ctrl+Shift+I) and normal clipboard/undo/select-all/F5 refresh
+          if (key === 'f12') return;
+          if (ctrl && shift && key === 'i') return;
+          if (ctrl && !alt && !shift && (key === 'c' || key === 'v' || key === 'x' || key === 'a' || key === 'z')) {
+            return;
+          }
+          if (key === 'f5' && !ctrl && !alt && !shift) return;
+
+          // Function keys used by ERP (F2, F3, F4)
+          if (!ctrl && !alt && (key === 'f2' || key === 'f3' || key === 'f4')) {
+            e.preventDefault();
+            return;
+          }
+
+          // Ctrl/Cmd shortcuts: Ctrl+K, Ctrl+S, Ctrl+/, Ctrl+Y
+          if (ctrl && !alt && (key === 'k' || key === 's' || key === '/' || code === 'slash' || key === 'y')) {
+            e.preventDefault();
+            return;
+          }
+
+          // Alt+Shift combinations: Alt+Shift+1/2/3/I/P
+          if (alt && shift && !ctrl) {
+            if (
+              key === '1' || code === 'digit1' ||
+              key === '2' || code === 'digit2' ||
+              key === '3' || code === 'digit3' ||
+              key === 'i' || code === 'keyi' ||
+              key === 'p' || code === 'keyp'
+            ) {
+              e.preventDefault();
+              return;
+            }
+          }
+
+          // Alt+Letter / Alt+Backspace shortcuts
+          if (alt && !ctrl && !shift) {
+            if (
+              key === 'h' || key === 'a' || key === 's' || key === 'p' ||
+              key === 'j' || key === 'c' || key === 'i' || key === 'l' ||
+              key === 'u' || key === 'backspace' || code === 'backspace'
+            ) {
+              e.preventDefault();
+              return;
+            }
+          }
+        },
+        true
+      );
+    })();
+  </script>
+</head>
+<body>
+  <!--
+    You can customize the "flutter_bootstrap.js" script.
+    This is useful to provide a custom configuration to the Flutter loader
+    or to give the user feedback during the initialization process.
+
+    For more details:
+    * https://docs.flutter.dev/platform-integration/web/initialization
+  -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

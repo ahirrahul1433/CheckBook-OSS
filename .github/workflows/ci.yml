@@ -1,0 +1,78 @@
+name: CheckBook ERP CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  backend-unit:
+    name: Backend (.NET 10 LTS) Build & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore dependencies
+        run: dotnet restore CheckBook.sln
+      - name: Build solution (Release)
+        run: dotnet build CheckBook.sln -c Release --no-restore --nologo
+      - name: Run Unit Tests (including ModelSnapshotSyncTests)
+        run: dotnet test CheckBook.sln -c Release --no-build --nologo --filter "FullyQualifiedName~CheckBook.Tests.Unit"
+
+  backend-integration:
+    name: Backend (.NET 10 LTS) PostgreSQL 16 Integration Tests
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_ci_test_password
+          POSTGRES_DB: checkbook_db_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d checkbook_db_test"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      CHECKBOOK_TEST_CONNECTION: Host=127.0.0.1;Port=5432;Database=checkbook_db_test;Username=postgres;Password=postgres_ci_test_password
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL 16 client tools (pg_dump / pg_restore)
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client-16
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore dependencies
+        run: dotnet restore CheckBook.sln
+      - name: Build solution (Release)
+        run: dotnet build CheckBook.sln -c Release --no-restore --nologo
+      - name: Run Integration Tests against PostgreSQL 16
+        run: dotnet test CheckBook.sln -c Release --no-build --nologo --filter "FullyQualifiedName!~CheckBook.Tests.Unit"
+
+  frontend-flutter:
+    name: Frontend (Flutter 3.50.1) Analyze & Widget Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/checkbook
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Flutter 3.50.1
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: 'stable'
+      - name: Install pub dependencies
+        run: flutter pub get
+      - name: Static analysis
+        run: flutter analyze --no-pub
+      - name: Run Flutter widget & PDF tests
+        run: flutter test --no-pub

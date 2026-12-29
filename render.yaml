@@ -1,0 +1,57 @@
+# Render Blueprint for CheckBook ERP (.NET 10 LTS API + Embedded Flutter Web)
+# Target Classification: Cloud Demo / Pilot on Render Free Plan
+# Free Plan Restrictions:
+#   - 15-minute idle spin-down with cold-start delay (30-60s+ on wake)
+#   - Ephemeral container filesystem (do not store permanent uploads/backups locally)
+#   - Monthly free compute hour and bandwidth limits
+#   - Neon PostgreSQL 16 is managed externally; configure DATABASE_URL in Render Dashboard.
+
+services:
+  - type: web
+    name: checkbook-erp
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health/live
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: RUN_MIGRATIONS_ON_STARTUP
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: Attachments__StorageMode
+        value: Database
+      - key: Jwt__Key
+        generateValue: true
+      - key: DATA_PROTECTION_KEY
+        generateValue: true
+      - key: Jwt__Issuer
+        value: CheckBookAPI
+      - key: Jwt__Audience
+        value: CheckBookApp
+      - key: Jwt__AccessTokenExpiryHours
+        value: "12"
+      # Toggle to "true" ONLY once for initial empty-DB bootstrap, then immediately set back to "false".
+      - key: BOOTSTRAP_ADMIN_ENABLED
+        value: "false"
+      - key: BOOTSTRAP_ADMIN_PASSWORD
+        sync: false
+      - key: Ai__PrimaryProvider
+        value: Deterministic
+      - key: Ai__AllowExternalProvider
+        value: "false"
+      - key: Ai__AllowTenantOllamaEndpoint
+        value: "false"
+      # Production safety: keep Sandbox e-Invoice disabled by default (enable "true" ONLY for demo/pilot)
+      - key: EInvoice__AllowSandboxInProduction
+        value: "false"
+      # Ephemeral container disk on Render Free resets on deploy/spin-down; keep nightly disk scheduler off by default
+      # and use Settings -> "Create & Download ZIP Backup" for offline copies (set "true" only if mounting persistent disk).
+      - key: Backup__AutoScheduleEnabled
+        value: "false"
+      - key: Backup__RetentionDays
+        value: "30"

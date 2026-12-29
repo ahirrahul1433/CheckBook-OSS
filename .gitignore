@@ -1,0 +1,81 @@
+# .NET build artifacts
+**/bin/
+**/obj/
+*.user
+*.suo
+*.pdb
+*.cache
+
+# Node / frontend build artifacts
+node_modules/
+dist/
+build/
+.dart_tool/
+frontend/checkbook/build/
+frontend/checkbook/.dart_tool/
+frontend/checkbook/.flutter-plugins-dependencies
+
+# Environment secrets & local overrides (allow .env.example & appsettings.Example.json)
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.Staging.json
+**/appsettings.Local.json
+!**/appsettings.Example.json
+
+# Database dumps, backups, uploads & real business/media files
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.sql
+*.dump
+*.zip
+*.m4a
+*.mp3
+*.wav
+backups/
+uploads/
+Backups/
+Uploads/
+src/CheckBook.API/Backups/
+src/CheckBook.API/Uploads/
+src/CheckBook.API/wwwroot/
+
+# Test Results & Logs
+**/TestResults/
+*.trx
+*.coverlet.xml
+*.log
+
+# Visual Studio, JetBrains & VS Code
+.vs/
+.vscode/
+.idea/
+*.iml
+
+# Python / temp scripts
+*.pyc
+__pycache__/
+
+# Signing & certificates
+google-services.json
+GoogleService-Info.plist
+**/key.properties
+*.jks
+*.keystore
+*.pem
+*.key
+*.pfx
+*.p12
+
+# OS metadata
+.DS_Store
+Thumbs.db
