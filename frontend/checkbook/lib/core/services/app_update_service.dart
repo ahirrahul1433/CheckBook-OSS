@@ -46,7 +46,7 @@ class AppUpdateInfo {
       releaseNotes: (json['releaseNotes'] ?? '').toString(),
       windowsDownloadUrl:
           (json['windowsDownloadUrl'] ??
-                  'https://github.com/checkbook-erp/checkbook/releases/latest')
+                  'https://github.com/ahirrahul1433/CheckBook-OSS/releases/latest')
               .toString(),
       directDownloadAvailable: directDownloadAvailable,
     );

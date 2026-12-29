@@ -25,14 +25,14 @@ namespace CheckBook.API.Controllers
         IMemoryCache? memoryCache = null) : ControllerBase
     {
         private const string LatestReleaseMetadataUrl =
-            "https://api.github.com/repos/checkbook-erp/checkbook/releases/latest";
+            "https://api.github.com/repos/ahirrahul1433/CheckBook-OSS/releases/latest";
         private const string DefaultLatestVersion = "2.1.9";
         private const int DefaultBuildNumber = 219;
         private const string DefaultMinSupportedVersion = "1.6.0";
         private const string DefaultReleaseNotes =
             "Branded Startup Splash, PostgreSQL Startup Retry, Lightweight Virtualized Day Book, Lazy Report Exports & Cross-Type UTR Bulk Import";
         private const string DefaultWindowsDownloadUrl =
-            "https://github.com/checkbook-erp/checkbook/releases/latest";
+            "https://github.com/ahirrahul1433/CheckBook-OSS/releases/latest";
         private const string UpdaterUserAgent = "CheckBook-ERP-Updater/2.1.9";
         private const string LatestReleaseCacheKey = "AppVersionController:LatestGitHubRelease";
         private static readonly TimeSpan ReleaseCacheDuration = TimeSpan.FromMinutes(5);

@@ -93,7 +93,7 @@ namespace CheckBook.Tests.Integration.PostgreSQL
             }, "admin1");
 
             Assert.True(updated.HasApiKey);
-            Assert.Equal("key-••••1234", updated.ApiKeyMask);
+            Assert.Equal("key••••1234", updated.ApiKeyMask);
             Assert.Equal(AiProviderType.OpenAiCompatible, updated.PrimaryProvider);
 
             var dbEntity = await context.CompanyAiSettings.AsNoTracking().FirstAsync(x => x.CompanyId == companyId);
@@ -103,7 +103,7 @@ namespace CheckBook.Tests.Integration.PostgreSQL
 
             var fetched = await svc.GetSettingsAsync(companyId);
             Assert.True(fetched.HasApiKey);
-            Assert.Equal("key-••••1234", fetched.ApiKeyMask);
+            Assert.Equal("key••••1234", fetched.ApiKeyMask);
 
             // Update again with a new key to verify Modified audit log also excludes EncryptedApiKey
             await svc.UpdateSettingsAsync(companyId, new UpdateCompanyAiSettingsDto
@@ -215,7 +215,7 @@ namespace CheckBook.Tests.Integration.PostgreSQL
             var dto = JsonSerializer.Deserialize<CompanyAiSettingsDto>(body, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
             Assert.NotNull(dto);
             Assert.True(dto!.HasApiKey);
-            Assert.Equal("key-••••9876", dto.ApiKeyMask);
+            Assert.Equal("key••••9876", dto.ApiKeyMask);
             Assert.Equal(AiProviderType.OpenAiCompatible, dto.PrimaryProvider);
         }
 

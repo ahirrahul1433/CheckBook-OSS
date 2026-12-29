@@ -55,7 +55,7 @@ namespace CheckBook.Tests.Unit.Controllers
             Assert.Equal(219, payload.BuildNumber);
             Assert.Equal("1.6.0", payload.MinSupportedVersion);
             Assert.Equal("Branded Startup Splash, PostgreSQL Startup Retry, Lightweight Virtualized Day Book, Lazy Report Exports & Cross-Type UTR Bulk Import", payload.ReleaseNotes);
-            Assert.Equal("https://github.com/checkbook-erp/checkbook/releases/latest", payload.WindowsDownloadUrl);
+            Assert.Equal("https://github.com/ahirrahul1433/CheckBook-OSS/releases/latest", payload.WindowsDownloadUrl);
         }
 
         [Fact]
@@ -142,7 +142,7 @@ namespace CheckBook.Tests.Unit.Controllers
                       "tag_name": "v2.2.0",
                       "name": "CheckBook ERP v2.2.0",
                       "body": "Auto-surfaced release v2.2.0",
-                      "html_url": "https://github.com/checkbook-erp/checkbook/releases/tag/v2.2.0"
+                      "html_url": "https://github.com/ahirrahul1433/CheckBook-OSS/releases/tag/v2.2.0"
                     }
                     """,
                     Encoding.UTF8,
@@ -157,7 +157,7 @@ namespace CheckBook.Tests.Unit.Controllers
             Assert.Equal("2.2.0", firstPayload.LatestVersion);
             Assert.Equal(220, firstPayload.BuildNumber);
             Assert.Equal("Auto-surfaced release v2.2.0", firstPayload.ReleaseNotes);
-            Assert.Equal("https://github.com/checkbook-erp/checkbook/releases/tag/v2.2.0", firstPayload.WindowsDownloadUrl);
+            Assert.Equal("https://github.com/ahirrahul1433/CheckBook-OSS/releases/tag/v2.2.0", firstPayload.WindowsDownloadUrl);
             Assert.Equal("Bearer", handler.LastRequest?.Headers.Authorization?.Scheme);
             Assert.Equal("test-release-token", handler.LastRequest?.Headers.Authorization?.Parameter);
 
