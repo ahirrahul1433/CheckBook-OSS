@@ -127,6 +127,9 @@ class _ControllableAuthRepository implements AuthRepository {
 
   @override
   Future<void> logout() async {}
+
+  @override
+  Future<DemoInfo?> getDemoInfo() async => null;
 }
 
 class _ControllableCompanyRepository extends CompanyRepository {

@@ -38,6 +38,7 @@ services:
       BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-superadmin}
       BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
       SEED_DEMO_COMPANY: ${SEED_DEMO_COMPANY:-true}
+      PUBLIC_DEMO_MODE: ${PUBLIC_DEMO_MODE:-false}
       Jwt__Issuer: ${JWT_ISSUER:-CheckBookAPI}
       Jwt__Audience: ${JWT_AUDIENCE:-CheckBookApp}
       Jwt__AccessTokenExpiryHours: ${JWT_ACCESS_TOKEN_EXPIRY_HOURS:-12}

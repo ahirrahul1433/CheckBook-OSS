@@ -107,6 +107,9 @@ class MockMultiCompanyRepo implements AuthRepository {
 
   @override
   Future<void> logout() async {}
+
+  @override
+  Future<DemoInfo?> getDemoInfo() async => null;
 }
 
 class MockCompanyRepository implements CompanyRepository {

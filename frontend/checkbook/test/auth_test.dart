@@ -59,6 +59,7 @@ class MockSecureStorage implements SecureStorage {
 class MockAuthRepository implements AuthRepository {
   bool shouldFail = false;
   LoginRequest? lastLoginRequest;
+  DemoInfo? demoInfo;
 
   @override
   Future<LoginResponse> login(LoginRequest request) async {
@@ -99,6 +100,9 @@ class MockAuthRepository implements AuthRepository {
 
   @override
   Future<void> logout() async {}
+
+  @override
+  Future<DemoInfo?> getDemoInfo() async => demoInfo;
 }
 
 void main() {
@@ -273,6 +277,51 @@ void main() {
     expect(find.text('LOGIN'), findsOneWidget);
     expect(find.text('Smart Accounting.\nVerified Every Entry.'), findsNothing);
     expect(find.text('Cloud Verified · v$kAppVersion'), findsOneWidget);
+  });
+
+  testWidgets(
+      'Public Demo 1-Click Fill button is hidden by default when demoInfo is null',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(createWidgetUnderTest());
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('demo_fill_button')), findsNothing);
+    expect(find.text('Try Demo Traders (1-Click Fill)'), findsNothing);
+  });
+
+  testWidgets(
+      'Public Demo 1-Click Fill button shows when enabled and fills credentials',
+      (WidgetTester tester) async {
+    mockRepo.demoInfo = const DemoInfo(
+      enabled: true,
+      username: 'superadmin',
+      password: 'DemoOnlyPassword_AtLeast24Chars!',
+      companyName: 'Demo Traders',
+    );
+
+    await tester.pumpWidget(createWidgetUnderTest());
+    await tester.pumpAndSettle();
+
+    final demoBtn = find.byKey(const Key('demo_fill_button'));
+    expect(demoBtn, findsOneWidget);
+    expect(find.text('Try Demo Traders (1-Click Fill)'), findsOneWidget);
+
+    await tester.tap(demoBtn);
+    await tester.pump();
+
+    final usernameField = tester.widget<TextFormField>(find.byType(TextFormField).first);
+    final passwordField = tester.widget<TextFormField>(find.byType(TextFormField).last);
+    expect(usernameField.controller?.text, 'superadmin');
+    expect(passwordField.controller?.text, 'DemoOnlyPassword_AtLeast24Chars!');
+
+    await tester.tap(find.text('LOGIN'));
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    expect(mockRepo.lastLoginRequest, isNotNull);
+    expect(mockRepo.lastLoginRequest!.userName, 'superadmin');
+    expect(mockRepo.lastLoginRequest!.password, 'DemoOnlyPassword_AtLeast24Chars!');
+    expect(find.text('Select Company'), findsOneWidget);
   });
 }
 

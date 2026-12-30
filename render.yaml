@@ -46,6 +46,9 @@ services:
         value: "false"
       - key: Ai__AllowTenantOllamaEndpoint
         value: "false"
+      # Production safety: keep public demo helper disabled by default (enable "true" alongside SEED_DEMO_COMPANY=true ONLY for public demo/sandbox)
+      - key: PUBLIC_DEMO_MODE
+        value: "false"
       # Production safety: keep Sandbox e-Invoice disabled by default (enable "true" ONLY for demo/pilot)
       - key: EInvoice__AllowSandboxInProduction
         value: "false"

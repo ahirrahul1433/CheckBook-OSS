@@ -6,6 +6,8 @@ import '../../../core/constants/app_version.dart';
 import '../../../core/network/api_url_resolver.dart';
 import '../../../core/network/dio_client.dart';
 import '../../../core/widgets/server_settings_dialog.dart';
+import '../data/auth_repository.dart';
+import '../domain/auth_models.dart';
 import 'auth_notifier.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -52,6 +54,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _openServerSettingsDialog() async {
     await showServerSettingsDialog(context, ref);
+  }
+
+  void _fillDemoCredentials(DemoInfo demoInfo) {
+    _usernameController.text = demoInfo.username!.trim();
+    _passwordController.text = demoInfo.password!;
+    ref.read(authNotifierProvider.notifier).clearLoginError();
   }
 
   @override
@@ -271,6 +279,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
+    final demoInfo = ref.watch(demoInfoProvider).asData?.value;
 
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 420),
@@ -450,6 +459,33 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         : const Text('LOGIN'),
                   ),
                 ),
+                if (demoInfo != null && demoInfo.isUsable) ...[
+                  const SizedBox(height: 10),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 42,
+                    child: OutlinedButton.icon(
+                      key: const Key('demo_fill_button'),
+                      onPressed: _isLoading
+                          ? null
+                          : () => _fillDemoCredentials(demoInfo),
+                      icon: const Icon(Icons.play_circle_outline, size: 18),
+                      label: Text(
+                        'Try ${demoInfo.companyName?.trim().isNotEmpty == true ? demoInfo.companyName!.trim() : 'Demo Traders'} (1-Click Fill)',
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: colorScheme.primary,
+                        side: BorderSide(
+                          color: colorScheme.primary.withValues(alpha: 0.38),
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 18),
                 Center(
                   child: Container(

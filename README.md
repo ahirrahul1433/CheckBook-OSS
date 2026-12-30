@@ -90,6 +90,12 @@ curl http://localhost:8080/health/ready
 
 When `SEED_DEMO_COMPANY=true` is enabled on an empty database, CheckBook seeds a fictional **`Demo Traders`** company (`Ahmedabad, Gujarat`, GSTIN `24AAAAA0000A1Z5`) with 5 sample items, 5 sample parties, and 5 sample GST invoices so you can explore the full ERP immediately.
 
+### First Login
+
+- **Web App URL**: `http://localhost:8080`
+- **Username**: `superadmin` (default `BOOTSTRAP_ADMIN_USERNAME` from `.env`)
+- **Password**: The `BOOTSTRAP_ADMIN_PASSWORD` value you configured in `.env` (minimum 24 characters; created automatically on first startup when `BOOTSTRAP_ADMIN_ENABLED=true` on an empty database)
+
 ---
 
 ## Local Development (.NET 10 + Flutter)
@@ -109,6 +115,8 @@ When `SEED_DEMO_COMPANY=true` is enabled on an empty database, CheckBook seeds a
    flutter pub get
    flutter run -d windows   # or macos / linux / chrome
    ```
+
+> **First Login (Local Dev)**: On an empty database, set `BOOTSTRAP_ADMIN_ENABLED=true` and a 24+ character `BOOTSTRAP_ADMIN_PASSWORD` in `appsettings.Development.json` (or environment variables), then log in with `superadmin` (or `BOOTSTRAP_ADMIN_USERNAME`) and that password.
 
 ---
 

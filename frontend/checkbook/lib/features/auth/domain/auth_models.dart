@@ -141,3 +141,33 @@ class CompanyContextResponse {
     );
   }
 }
+
+class DemoInfo {
+  final bool enabled;
+  final String? username;
+  final String? password;
+  final String? companyName;
+
+  const DemoInfo({
+    required this.enabled,
+    this.username,
+    this.password,
+    this.companyName,
+  });
+
+  bool get isUsable =>
+      enabled &&
+      username != null &&
+      username!.trim().isNotEmpty &&
+      password != null &&
+      password!.isNotEmpty;
+
+  factory DemoInfo.fromJson(Map<String, dynamic> json) {
+    return DemoInfo(
+      enabled: json['enabled'] == true,
+      username: json['username'] as String?,
+      password: json['password'] as String?,
+      companyName: json['companyName'] as String?,
+    );
+  }
+}

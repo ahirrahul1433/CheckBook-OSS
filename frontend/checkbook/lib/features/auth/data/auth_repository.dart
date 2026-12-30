@@ -9,6 +9,14 @@ final Provider<AuthRepository> authRepositoryProvider = Provider<AuthRepository>
   return AuthRepository(dio);
 });
 
+final demoInfoProvider = FutureProvider.autoDispose<DemoInfo?>((ref) async {
+  final resolution = ref.watch(apiUrlResolutionProvider);
+  if (resolution.requiresConfiguration) {
+    return null;
+  }
+  return ref.read(authRepositoryProvider).getDemoInfo();
+});
+
 class AuthRepository {
   final Dio _dio;
 
@@ -98,6 +106,33 @@ class AuthRepository {
       );
     } catch (_) {
       // Best-effort server logout; local token cleanup always proceeds.
+    }
+  }
+
+  Future<DemoInfo?> getDemoInfo() async {
+    try {
+      final response = await _dio.get<dynamic>(
+        'auth/demo-info',
+        options: Options(
+          sendTimeout: const Duration(seconds: 5),
+          receiveTimeout: const Duration(seconds: 5),
+          extra: const {
+            'skipAuthHeader': true,
+            'skipAuthRefresh': true,
+            'noRetry': true,
+          },
+        ),
+      );
+      final raw = response.data;
+      final map = raw is Map<String, dynamic>
+          ? raw
+          : (raw is Map ? Map<String, dynamic>.from(raw) : null);
+      if (map == null) return null;
+      final info = DemoInfo.fromJson(map);
+      return info.isUsable ? info : null;
+    } catch (_) {
+      // Fail silently when disabled or unreachable so normal logins are unaffected.
+      return null;
     }
   }
 }
