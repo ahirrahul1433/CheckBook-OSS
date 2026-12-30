@@ -8,6 +8,24 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17_%2B_pgvector-336791.svg)](https://www.postgresql.org/)
 [![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B.svg)](https://flutter.dev/)
 
+**[Why CheckBook?](#why-checkbook)** · **[Screenshots](#demo-screenshots)** · **[Docker Quickstart](#1-command-docker-quickstart)** · **[Testing](#testing)** · **[Discussions](https://github.com/ahirrahul1433/CheckBook-OSS/discussions)**
+
+<p align="center">
+  <img src="docs/screenshots/demo.gif" alt="CheckBook — Open-Source AI Accounting OS Live Demo" width="100%" />
+</p>
+
+---
+
+## Why CheckBook?
+
+| Capability | **CheckBook-OSS** | **Legacy Desktop ERP (Tally/Busy)** | **Cloud SaaS Accounting** |
+| :--- | :--- | :--- | :--- |
+| **Cost** | Free & open-source (`AGPL-3.0`); zero per-seat fees | Paid annual renewals / TSS per-seat licenses | Recurring monthly SaaS fees per user/entity |
+| **Data Ownership** | 100% self-hosted on your own PostgreSQL 17 database | Proprietary local files; hard to query/automate | Vendor-hosted cloud; lock-in & export limits |
+| **Indian GST & e-Invoice** | Built-in GSTR-1/3B, Rule 88A, Sandbox/NIC IRN & QR, e-Way JSON | Mature GST, often gated behind paid renewals/add-ons | Built-in GST, gated behind higher pricing tiers |
+| **Multi-Platform** | Flutter Desktop (Windows), Web SPA & Android | Windows-only (remote access via paid add-ons) | Browser-only; no local desktop ownership |
+| **Offline Hybrid AI** | Optional `None` (deterministic), local **Ollama**, or **Gemini** | None / third-party plugins only | Cloud-only AI; requires uploading ledger data |
+
 ---
 
 ## Tech Stack
@@ -16,6 +34,13 @@
 - **Database**: **PostgreSQL 17 + `pgvector`** (`pgvector/pgvector:pg17`)
 - **Frontend**: **Flutter 3.x** (Windows Desktop, Web SPA, Android) with Riverpod & Material UI
 - **AI Engine**: Optional **Hybrid AI** (`None` / Deterministic offline-first, local **Ollama**, **Google Gemini**, or BYOK OpenAI/Anthropic endpoints)
+
+```mermaid
+flowchart LR
+    UI["Flutter Desktop / Web / Android"] -->|REST + JWT| API["ASP.NET Core 10 Clean Architecture"]
+    API --> DB["PostgreSQL 17 + pgvector"]
+    API -.->|Optional Hybrid AI| AI["Deterministic / Local Ollama / Gemini BYOK"]
+```
 
 ---
 
@@ -89,15 +114,13 @@ When `SEED_DEMO_COMPANY=true` is enabled on an empty database, CheckBook seeds a
 
 ## Demo Screenshots
 
-> _Placeholder: Add screenshots of the Dashboard, GST Sales Invoice, Counter POS, and AI Draft Inbox here (`docs/screenshots/`)._
-
 | Dashboard | GST Sales Invoice |
 | :---: | :---: |
-| _Screenshot coming soon_ | _Screenshot coming soon_ |
+| ![Dashboard](docs/screenshots/dashboard.png) | ![GST Sales Invoice](docs/screenshots/gst-sales-invoice.png) |
 
 | Counter POS & Z-Report | AI Draft Inbox |
 | :---: | :---: |
-| _Screenshot coming soon_ | _Screenshot coming soon_ |
+| ![Counter POS & Z-Report](docs/screenshots/counter-pos.png) | ![AI Draft Inbox](docs/screenshots/ai-draft-inbox.png) |
 
 ---
 
@@ -125,4 +148,4 @@ flutter test --no-pub
 CheckBook is free, open-source software licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)** — see [LICENSE](LICENSE) and [LICENSE_HEADER.txt](LICENSE_HEADER.txt).
 
 - Under **AGPLv3**, if you run a modified version of CheckBook as a network service / SaaS or distribute it, you must make the corresponding source code available to users under AGPLv3.
-- **Commercial Licensing**: Organizations requiring proprietary/closed-source SaaS hosting, OEM white-labeling, or commercial SLA support without AGPLv3 copyleft obligations may request a commercial license from the project maintainers.
+- **Commercial Licensing & Community Support**: Organizations requiring proprietary/closed-source SaaS hosting, OEM white-labeling, or commercial SLA support without AGPLv3 copyleft obligations may request a commercial license from the project maintainers—and everyone is welcome to ask questions or share feedback—via [GitHub Discussions](https://github.com/ahirrahul1433/CheckBook-OSS/discussions).

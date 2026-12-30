@@ -8,6 +8,7 @@ using CheckBook.Infrastructure.Common.Services;
 using CheckBook.Infrastructure.Persistence;
 using CheckBook.Infrastructure.Security.Services;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.EntityFrameworkCore;
 using System.Security.Claims;
 
@@ -95,7 +96,7 @@ namespace CheckBook.API
                 headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
                 headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()";
                 headers["Content-Security-Policy"] =
-                    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'";
+                    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'";
                 if (context.Request.Path.StartsWithSegments("/api"))
                 {
                     headers["Cache-Control"] = "no-store";
@@ -103,10 +104,15 @@ namespace CheckBook.API
                 await next();
             });
 
+            var contentTypeProvider = new FileExtensionContentTypeProvider();
+            contentTypeProvider.Mappings[".mjs"] = "text/javascript";
+            contentTypeProvider.Mappings[".wasm"] = "application/wasm";
+
             app.UseResponseCompression();
             app.UseDefaultFiles();
             app.UseStaticFiles(new StaticFileOptions
             {
+                ContentTypeProvider = contentTypeProvider,
                 OnPrepareResponse = ctx =>
                 {
                     if (string.Equals(ctx.File.Name, "index.html", StringComparison.OrdinalIgnoreCase))

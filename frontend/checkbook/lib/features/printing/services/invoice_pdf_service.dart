@@ -594,18 +594,47 @@ Future<Uint8List> buildInvoicePdf({
       item.amount.toStringAsFixed(2),
     ];
   });
-  final a5ColumnWidths = <int, pw.TableColumnWidth>{
+  final isDenseTable = headers.length >= 10;
+  final tableFontSize = isA5
+      ? (isDenseTable ? 7.5 : 8.2)
+      : (isDenseTable ? 8.5 : baseFontSize);
+  final tableCellPadding = isA5
+      ? const pw.EdgeInsets.symmetric(horizontal: 3, vertical: 2.5)
+      : pw.EdgeInsets.symmetric(
+          horizontal: isDenseTable ? 3.5 : 4,
+          vertical: 4.5,
+        );
+  final tableColumnWidths = <int, pw.TableColumnWidth>{
     for (var i = 0; i < headers.length; i++)
       i: headers[i] == 'Product'
-          ? const pw.FlexColumnWidth(5)
+          ? const pw.FlexColumnWidth(1)
           : pw.FixedColumnWidth(switch (headers[i]) {
-              '#' => 20,
-              'Qty' => 38,
-              'Free' => 34,
-              'Rate' => 50,
-              'Amount' => 58,
+              '#' => 22,
+              'HSN' => isDenseTable ? 52 : 56,
+              'Batch / Exp' => isDenseTable ? 52 : 58,
+              'MRP' => isDenseTable ? 48 : 54,
+              'Qty' => isDenseTable ? 60 : 72,
+              'Free' => isDenseTable ? 34 : 38,
+              'Rate' => isDenseTable ? 52 : 58,
+              'Disc' => isDenseTable ? 42 : 46,
+              'GST %' => isDenseTable ? 36 : 42,
+              'Cess' => isDenseTable ? 36 : 42,
+              'Amount' => isDenseTable ? 58 : 66,
               _ => 48,
             }),
+  };
+  final tableAlignments = <int, pw.Alignment>{
+    for (var i = 0; i < headers.length; i++)
+      i: switch (headers[i]) {
+        '#' || 'GST %' => pw.Alignment.center,
+        'MRP' ||
+        'Free' ||
+        'Rate' ||
+        'Disc' ||
+        'Cess' ||
+        'Amount' => pw.Alignment.centerRight,
+        _ => pw.Alignment.centerLeft,
+      },
   };
 
   final hasBankInfo =
@@ -872,20 +901,20 @@ Future<Uint8List> buildInvoicePdf({
         // ── Items Table ──────────────────────────────────────────────────────
         pw.TableHelper.fromTextArray(
           headerStyle: pw.TextStyle(
-            fontSize: baseFontSize,
+            fontSize: tableFontSize,
             fontWeight: pw.FontWeight.bold,
             color: accentColor,
           ),
-          cellStyle: pw.TextStyle(fontSize: baseFontSize),
-          cellPadding: isA5
-              ? const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 2)
-              : const pw.EdgeInsets.all(5),
+          cellStyle: pw.TextStyle(fontSize: tableFontSize),
+          cellPadding: tableCellPadding,
           headerDecoration: const pw.BoxDecoration(color: PdfColors.grey200),
           border: pw.TableBorder.all(color: PdfColors.grey400, width: 0.6),
           cellAlignment: pw.Alignment.centerLeft,
+          headerAlignments: tableAlignments,
+          cellAlignments: tableAlignments,
           headers: headers,
           data: tableRows,
-          columnWidths: isA5 && !showGst ? a5ColumnWidths : null,
+          columnWidths: tableColumnWidths,
         ),
         pw.SizedBox(height: isA5 ? 5 : 10),
 

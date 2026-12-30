@@ -766,7 +766,7 @@ class _PosCounterTabState extends ConsumerState<PosCounterTab> {
                       builder: (context, fieldConstraints) {
                         final avail = fieldConstraints.maxWidth;
                         final barcodeWidth = math.min(340.0, avail);
-                        final customerWidth = math.min(240.0, avail);
+                        final customerWidth = math.min(295.0, avail);
                         final warehouseWidth = math.min(170.0, avail);
                         return Wrap(
                           spacing: 12,
